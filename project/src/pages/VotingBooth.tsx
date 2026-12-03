@@ -497,13 +497,32 @@ export default function VotingBooth({ voter, onVoted }: { voter: Voter; onVoted:
           confirmLabel="Ya, Kirim Suara"
           cancelLabel="Periksa Lagi"
           description={
-            selected ? (
-              <span>
-                Anda memilih <strong className="text-slate-200">No. {selected.nomor_urut} — {selected.nama}</strong> ({selected.kelas}).
-                <br />
-                <span className="text-red-400">Suara yang sudah dikirim tidak dapat diubah atau dibatalkan.</span>
-              </span>
-            ) : null
+            selected && (
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 rounded-xl border border-blue-100 bg-gradient-to-r from-blue-50 to-cyan-50 p-3.5">
+                  {selected.poster_url || selected.foto_pasangan || selected.foto ? (
+                    <img
+                      src={selected.poster_url || selected.foto_pasangan || selected.foto || ''}
+                      alt={`Poster pasangan calon ${selected.nomor_urut}`}
+                      className="h-16 w-12 shrink-0 rounded-lg object-cover shadow-sm"
+                    />
+                  ) : (
+                    <div className="flex h-16 w-12 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-lg font-bold text-blue-700">
+                      {selected.nomor_urut}
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold uppercase tracking-wide text-blue-700">Pilihanmu</p>
+                    <p className="mt-0.5 font-bold text-slate-900">No. {selected.nomor_urut} — {selected.nama}</p>
+                    {selected.wakil_nama && <p className="text-sm text-slate-600">Wakil: {selected.wakil_nama}</p>}
+                    <p className="text-xs text-slate-500">{selected.kelas}</p>
+                  </div>
+                </div>
+                <p className="rounded-xl border border-amber-100 bg-amber-50 px-3.5 py-3 text-xs leading-relaxed text-amber-900">
+                  Setelah dikirim, suara tidak dapat diubah atau dibatalkan. Pastikan pilihanmu sudah benar.
+                </p>
+              </div>
+            )
           }
           onConfirm={castVote}
           onCancel={() => setConfirming(false)}

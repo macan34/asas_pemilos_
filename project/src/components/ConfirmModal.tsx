@@ -28,7 +28,7 @@ export default function ConfirmModal({
 
   const accent = danger
     ? { ring: 'ring-red-500/30', icon: 'bg-red-500/15 text-red-400', btn: 'bg-red-600 hover:bg-red-500' }
-    : { ring: 'ring-emerald-500/30', icon: 'bg-emerald-500/15 text-emerald-400', btn: 'bg-emerald-600 hover:bg-emerald-500' };
+    : { ring: 'ring-blue-500/25', icon: 'bg-blue-50 text-blue-700', btn: 'action-primary' };
 
   return (
     <div
@@ -36,11 +36,15 @@ export default function ConfirmModal({
     >
       <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" onClick={busy ? undefined : onCancel} />
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirm-modal-title"
         className={`relative w-full max-w-md rounded-2xl border border-slate-700 bg-slate-800 p-6 shadow-2xl ring-4 ${accent.ring} transition-all duration-200 ${visible ? 'scale-100' : 'scale-95'}`}
       >
         <button
           onClick={onCancel}
           disabled={busy}
+          aria-label="Tutup konfirmasi"
           className="absolute right-4 top-4 rounded-lg p-1 text-slate-400 transition hover:bg-slate-700 hover:text-slate-200"
         >
           <X size={18} />
@@ -48,7 +52,7 @@ export default function ConfirmModal({
         <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl ${accent.icon}`}>
           {danger ? <AlertTriangle size={24} /> : <CheckCircle2 size={24} />}
         </div>
-        <h3 className="mb-2 text-xl font-semibold text-slate-100">{title}</h3>
+        <h3 id="confirm-modal-title" className="mb-2 text-xl font-semibold text-slate-100">{title}</h3>
         <div className="mb-6 text-sm leading-relaxed text-slate-400">{description}</div>
         <div className="flex justify-end gap-3">
           <button
